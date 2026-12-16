@@ -91,10 +91,6 @@ def _wants_raw(ua, accept, path):
     ua, accept = ua.lower(), accept.lower()
     if path in ("/raw", "/plain", "/code"):
         return True
-    # curl.exe, wget, PowerShell's curl/iwr/irm alias, httpie, requests, etc.
-    if any(x in ua for x in ("curl", "wget", "httpie", "python-requests",
-                             "powershell", "windowspowershell", "webrequest")):
-        return True
     return "text/html" not in accept and accept and accept != "*/*"
 
 
