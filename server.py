@@ -1027,7 +1027,7 @@ def _wants_raw(ua, accept, path):
     ua, accept = ua.lower(), accept.lower()
     if path in ("/raw", "/plain", "/code"):
         return True
-    return "text/html" not in accept and accept and accept != "*/*"
+    return bool(accept) and "text/html" not in accept
 
 
 class _H(BaseHTTPRequestHandler):
